@@ -1,0 +1,46 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# Node.js and React
+node_modules/
+dist/
+build/
+.next/
+coverage/
+npm-debug.log*
+
+# IDEs
+.idea/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Generated data
+uploads/
+vector_store/
