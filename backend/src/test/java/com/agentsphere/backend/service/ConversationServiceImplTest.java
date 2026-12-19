@@ -6,6 +6,7 @@ import com.agentsphere.backend.entity.Conversation;
 import com.agentsphere.backend.entity.User;
 import com.agentsphere.backend.exception.ResourceNotFoundException;
 import com.agentsphere.backend.repository.ConversationRepository;
+import com.agentsphere.backend.repository.MessageRepository;
 import com.agentsphere.backend.repository.UserRepository;
 import com.agentsphere.backend.service.impl.ConversationServiceImpl;
 
@@ -34,6 +35,9 @@ class ConversationServiceImplTest {
 
     @Mock
     private ConversationRepository conversationRepository;
+
+    @Mock
+    private MessageRepository messageRepository;
 
     @Mock
     private UserRepository userRepository;
@@ -137,6 +141,7 @@ class ConversationServiceImplTest {
                 ResourceNotFoundException.class,
                 () -> conversationService.deleteConversation(5L, 99L)
         );
+        verify(messageRepository, times(1)).deleteAllByConversationId(5L);
         verify(conversationRepository, times(1)).delete(any(Conversation.class));
     }
 

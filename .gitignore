@@ -1,4 +1,4 @@
-# Environment variables and secrets
+﻿# Environment variables and secrets
 .env
 .env.*
 !.env.example
@@ -31,6 +31,7 @@ npm-debug.log*
 # IDEs
 .idea/
 *.iml
+.vscode/
 
 # Operating system
 .DS_Store
@@ -43,4 +44,10 @@ logs/
 
 # Generated data
 uploads/
-vector_store/
+**/vector_store/
+
+# Temporary integration test files
+test-data/
+
+# Local backup files
+*.bak

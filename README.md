@@ -1,50 +1,102 @@
-# AgentSphere AI
+﻿# AgentSphere AI
 
-A full-stack multi-agent RAG intelligence and autonomous workflow platform.
+**Full-Stack Multi-Agent RAG Intelligence & Autonomous Workflow Platform**
 
-## Project Architecture
+AgentSphere AI is a full-stack application that allows users to upload PDF documents, retrieve relevant information, ask questions and receive AI-generated answers with source citations.
 
-- **Frontend:** React – user interface.
-- **Backend:** Java Spring Boot – authentication, user management, APIs and business logic.
-- **AI Service:** Python Flask – document processing, RAG and multi-agent orchestration.
+## Architecture
 
-## Technology Stack
+| Component | Responsibility | Technology |
+|---|---|---|
+| Frontend | User interface, authentication and chat | React, JavaScript, Vite |
+| Main Backend | Authentication, user management, APIs and business logic | Java 21, Spring Boot |
+| AI Microservice | PDF processing, embeddings, retrieval and RAG workflow | Python, Flask, LangChain, LangGraph |
+| Relational Database | Users, conversations, messages and document metadata | MySQL |
+| Vector Database | Document embeddings and similarity search | ChromaDB |
+| LLM | Context-aware answer generation | Google Gemini |
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React, JavaScript, HTML, CSS |
-| Backend | Java 21, Spring Boot, Maven |
-| AI Service | Python 3.13, Flask, LangChain, LangGraph |
-| Database | MySQL |
-| Vector Store | FAISS or Chroma |
-| Version Control | Git and GitHub |
+Spring Boot is the primary backend. Flask operates as a dedicated AI microservice. Business logic and user management remain in Spring Boot.
 
-## Multi-Agent Architecture
+## Multi-Agent RAG Workflow
 
-1. Coordinator Agent
-2. Research Agent
-3. RAG Agent
-4. Analysis Agent
-5. Verification Agent
-6. Writer Agent
+The LangGraph workflow contains five nodes:
+
+1. **Coordinator** - coordinates the request and workflow.
+2. **Retrieval** - retrieves relevant document chunks.
+3. **Answer Generation** - generates an answer using retrieved context.
+4. **Verification** - checks source citations and answer grounding.
+5. **Writer** - prepares the final response.
+
+Citation and grounding checks are automated safeguards, not a guarantee that every generated statement is factually correct.
+
+## Key Features
+
+- User registration, login and JWT authentication.
+- PDF document upload and processing.
+- Document embeddings and persistent vector storage.
+- Context-aware question answering using RAG.
+- Multi-stage LangGraph workflow.
+- Source citations with document and page references.
+- Conversation and message persistence.
+- Backend-to-AI-service integration.
+- Internal service authentication.
+- Document ownership and user-scoped operations.
 
 ## Project Structure
 
 ```text
 AgentSphere-AI/
-├── frontend/
-├── backend/
-├── ai-service/
-├── database/
-├── docs/
-├── .gitignore
-└── README.md
+|-- frontend/
+|-- backend/
+|-- ai-service/
+|-- database/
+|-- docs/
+|-- .env.example
+|-- .gitignore
+|-- README.md
 ```
 
-## Development Approach
+## Technology Stack
 
-The application will be developed incrementally. Each component will be implemented, tested and verified before proceeding to the next milestone.
+- Frontend: React, JavaScript, HTML, CSS, Vite
+- Backend: Java 21, Spring Boot, Maven, Spring Security
+- AI Service: Python, Flask, LangChain, LangGraph
+- Database: MySQL 8
+- Vector Store: ChromaDB
+- LLM: Google Gemini
+- Authentication: JWT
+- Testing: JUnit, Mockito, Python unittest
+
+## Local Development
+
+### Backend
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+Backend URL: http://localhost:8080
+
+### AI Microservice
+```powershell
+cd ai-service
+.\.venv\Scripts\Activate.ps1
+python run.py
+```
+AI service URL: http://localhost:5000
+
+### Frontend
+```powershell
+cd frontend
+npm run dev
+```
+Frontend URL: http://localhost:5173
+
+## Environment Configuration
+
+Refer to .env.example for environment variable names. Configure actual credentials in the respective runtime environments. Never commit real credentials, API keys, JWT secrets or local .env files.
 
 ## Project Status
 
-Initial repository and project structure created.
+Core frontend, backend and AI-service functionality has been implemented. Automated tests and local integration checks have been performed during development.
+
+This project is under active development.

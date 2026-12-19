@@ -26,14 +26,19 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private static final Logger log =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(DuplicateResourceException.class)
     public ResponseEntity<ApiErrorResponse> handleDuplicateResource(
             DuplicateResourceException exception,
             HttpServletRequest request) {
 
-        return buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage(), request);
+        return buildErrorResponse(
+                HttpStatus.CONFLICT,
+                exception.getMessage(),
+                request
+        );
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
@@ -53,7 +58,11 @@ public class GlobalExceptionHandler {
             ResourceNotFoundException exception,
             HttpServletRequest request) {
 
-        return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request);
+        return buildErrorResponse(
+                HttpStatus.NOT_FOUND,
+                exception.getMessage(),
+                request
+        );
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -61,15 +70,45 @@ public class GlobalExceptionHandler {
             NoResourceFoundException exception,
             HttpServletRequest request) {
 
-        return buildErrorResponse(HttpStatus.NOT_FOUND, "Resource not found", request);
+        return buildErrorResponse(
+                HttpStatus.NOT_FOUND,
+                "Resource not found",
+                request
+        );
     }
 
-    @ExceptionHandler({BadRequestException.class, IllegalArgumentException.class})
+    @ExceptionHandler(AiServiceException.class)
+    public ResponseEntity<ApiErrorResponse> handleAiServiceFailure(
+            AiServiceException exception,
+            HttpServletRequest request) {
+
+        log.error(
+                "AI service failure for {} {}",
+                request.getMethod(),
+                request.getRequestURI(),
+                exception
+        );
+
+        return buildErrorResponse(
+                HttpStatus.BAD_GATEWAY,
+                "AI service is currently unavailable or returned an invalid response.",
+                request
+        );
+    }
+
+    @ExceptionHandler({
+            BadRequestException.class,
+            IllegalArgumentException.class
+    })
     public ResponseEntity<ApiErrorResponse> handleBadRequest(
             RuntimeException exception,
             HttpServletRequest request) {
 
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage(), request);
+        return buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                exception.getMessage(),
+                request
+        );
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -95,7 +134,11 @@ public class GlobalExceptionHandler {
             errors = "Validation failed";
         }
 
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, errors, request);
+        return buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                errors,
+                request
+        );
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
@@ -103,7 +146,11 @@ public class GlobalExceptionHandler {
             HttpMessageNotReadableException exception,
             HttpServletRequest request) {
 
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, "Malformed JSON request", request);
+        return buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                "Malformed JSON request",
+                request
+        );
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
@@ -111,8 +158,14 @@ public class GlobalExceptionHandler {
             MethodArgumentTypeMismatchException exception,
             HttpServletRequest request) {
 
-        String message = "Invalid value for parameter '" + exception.getName() + "'";
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, message, request);
+        String message =
+                "Invalid value for parameter '" + exception.getName() + "'";
+
+        return buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                message,
+                request
+        );
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)
@@ -120,8 +173,14 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException exception,
             HttpServletRequest request) {
 
-        String message = "Missing required parameter '" + exception.getParameterName() + "'";
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, message, request);
+        String message =
+                "Missing required parameter '" + exception.getParameterName() + "'";
+
+        return buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                message,
+                request
+        );
     }
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
@@ -129,8 +188,14 @@ public class GlobalExceptionHandler {
             HttpRequestMethodNotSupportedException exception,
             HttpServletRequest request) {
 
-        String message = "Request method '" + exception.getMethod() + "' is not supported";
-        return buildErrorResponse(HttpStatus.METHOD_NOT_ALLOWED, message, request);
+        String message =
+                "Request method '" + exception.getMethod() + "' is not supported";
+
+        return buildErrorResponse(
+                HttpStatus.METHOD_NOT_ALLOWED,
+                message,
+                request
+        );
     }
 
     @ExceptionHandler(ResponseStatusException.class)
@@ -143,7 +208,9 @@ public class GlobalExceptionHandler {
 
         if (reason == null || reason.isBlank()) {
             HttpStatus resolved = HttpStatus.resolve(statusCode.value());
-            reason = (resolved != null) ? resolved.getReasonPhrase() : "Request failed";
+            reason = resolved != null
+                    ? resolved.getReasonPhrase()
+                    : "Request failed";
         }
 
         return buildErrorResponse(statusCode, reason, request);
@@ -154,7 +221,11 @@ public class GlobalExceptionHandler {
             AccessDeniedException exception,
             HttpServletRequest request) {
 
-        return buildErrorResponse(HttpStatus.FORBIDDEN, "Access denied", request);
+        return buildErrorResponse(
+                HttpStatus.FORBIDDEN,
+                "Access denied",
+                request
+        );
     }
 
     @ExceptionHandler(Exception.class)
@@ -162,7 +233,12 @@ public class GlobalExceptionHandler {
             Exception exception,
             HttpServletRequest request) {
 
-        log.error("Unhandled exception for {} {}", request.getMethod(), request.getRequestURI(), exception);
+        log.error(
+                "Unhandled exception for {} {}",
+                request.getMethod(),
+                request.getRequestURI(),
+                exception
+        );
 
         return buildErrorResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
@@ -177,6 +253,10 @@ public class GlobalExceptionHandler {
             HttpServletRequest request) {
 
         return ResponseEntity.status(status)
-                .body(ApiErrorResponse.of(status, message, request.getRequestURI()));
+                .body(ApiErrorResponse.of(
+                        status,
+                        message,
+                        request.getRequestURI()
+                ));
     }
 }

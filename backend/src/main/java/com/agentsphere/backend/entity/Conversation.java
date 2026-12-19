@@ -75,4 +75,8 @@ public class Conversation {
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
+
+    public void touch() {
+        this.updatedAt = LocalDateTime.now();
+    }
 }

@@ -6,6 +6,7 @@ import com.agentsphere.backend.entity.Conversation;
 import com.agentsphere.backend.entity.User;
 import com.agentsphere.backend.exception.ResourceNotFoundException;
 import com.agentsphere.backend.repository.ConversationRepository;
+import com.agentsphere.backend.repository.MessageRepository;
 import com.agentsphere.backend.repository.UserRepository;
 import com.agentsphere.backend.service.ConversationService;
 
@@ -19,12 +20,15 @@ import java.util.List;
 public class ConversationServiceImpl implements ConversationService {
 
     private final ConversationRepository conversationRepository;
+    private final MessageRepository messageRepository;
     private final UserRepository userRepository;
 
     public ConversationServiceImpl(
             ConversationRepository conversationRepository,
+            MessageRepository messageRepository,
             UserRepository userRepository) {
         this.conversationRepository = conversationRepository;
+        this.messageRepository = messageRepository;
         this.userRepository = userRepository;
     }
 
@@ -86,6 +90,7 @@ public class ConversationServiceImpl implements ConversationService {
 
         Conversation conversation = findOwnedConversation(id, userId);
 
+        messageRepository.deleteAllByConversationId(conversation.getId());
         conversationRepository.delete(conversation);
     }
 
