@@ -1,4 +1,4 @@
-import { useAuth } from '../../context/AuthContext'
+﻿import { useAuth } from '../../context/useAuth'
 import { getInitials } from '../../utils/formatters'
 import Button from '../common/Button'
 import { LogoutIcon, MenuIcon } from '../common/Icons'

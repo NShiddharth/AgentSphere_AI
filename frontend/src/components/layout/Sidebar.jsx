@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/useAuth'
 import { getInitials } from '../../utils/formatters'
 import BrandLogo from '../common/BrandLogo'
 import Button from '../common/Button'

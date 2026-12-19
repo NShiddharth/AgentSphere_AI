@@ -1,7 +1,6 @@
-﻿import { createContext, useContext, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import AuthContext from './AuthContext'
 import authService from '../services/authService'
-
-const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -20,7 +19,7 @@ export function AuthProvider({ children }) {
         const currentUser = await authService.getCurrentUser()
         setUser(currentUser)
         localStorage.setItem('user', JSON.stringify(currentUser))
-      } catch (error) {
+      } catch {
         authService.logout()
         setUser(null)
       } finally {
@@ -41,10 +40,10 @@ export function AuthProvider({ children }) {
     return await authService.register(userData)
   }
 
-  const logout = () => {
+  const logout = useCallback(() => {
     authService.logout()
     setUser(null)
-  }
+  }, [])
 
   const value = {
     user,
@@ -60,14 +59,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   )
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext)
-
-  if (!context) {
-    throw new Error('useAuth must be used inside an AuthProvider')
-  }
-
-  return context
 }

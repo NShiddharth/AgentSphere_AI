@@ -15,7 +15,7 @@ import {
 import LoadingSpinner from '../../components/common/LoadingSpinner'
 import StatCard from '../../components/common/StatCard'
 import AppShell from '../../components/layout/AppShell'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/useAuth'
 import conversationService from '../../services/conversationService'
 import healthService from '../../services/healthService'
 import { extractApiError, isUnauthorizedError } from '../../utils/errorUtils'

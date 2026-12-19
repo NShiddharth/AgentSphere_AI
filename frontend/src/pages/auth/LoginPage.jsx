@@ -1,11 +1,11 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthShowcase from '../../components/auth/AuthShowcase'
 import Alert from '../../components/common/Alert'
 import BrandLogo from '../../components/common/BrandLogo'
 import Button from '../../components/common/Button'
 import { ArrowRightIcon, EyeIcon, EyeOffIcon } from '../../components/common/Icons'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/useAuth'
 import { extractApiError } from '../../utils/errorUtils'
 import '../../styles/auth.css'
 

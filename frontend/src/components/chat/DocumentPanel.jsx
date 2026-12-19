@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import Alert from '../common/Alert'
 import Button from '../common/Button'
 import documentService from '../../services/documentService'
@@ -14,28 +14,38 @@ function DocumentPanel({ selectedDocumentId, onSelect, onUnauthorized }) {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  const loadDocuments = async () => {
-    setLoading(true)
-    setError('')
-
-    try {
-      const result = await documentService.getAll()
-      setDocuments(Array.isArray(result) ? result : [])
-    } catch (requestError) {
-      if (isUnauthorizedError(requestError)) {
-        onUnauthorized()
-        return
-      }
-
-      setError(extractApiError(requestError, 'Unable to load documents.'))
-    } finally {
-      setLoading(false)
-    }
-  }
-
   useEffect(() => {
-    loadDocuments()
-  }, [])
+    let isMounted = true
+
+    const fetchDocuments = async () => {
+      try {
+        const result = await documentService.getAll()
+
+        if (isMounted) {
+          setDocuments(Array.isArray(result) ? result : [])
+        }
+      } catch (requestError) {
+        if (!isMounted) return
+
+        if (isUnauthorizedError(requestError)) {
+          onUnauthorized()
+          return
+        }
+
+        setError(extractApiError(requestError, 'Unable to load documents.'))
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    fetchDocuments()
+
+    return () => {
+      isMounted = false
+    }
+  }, [onUnauthorized])
 
   const handleUpload = async (event) => {
     const file = event.target.files?.[0]
